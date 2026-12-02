@@ -83,6 +83,9 @@ class FileMetadataMongoRepository @Inject() (mongoComponent: MongoComponent)(imp
         .replaceOne(byId(att.id), att.copy(lastUpdated = Instant.now()), ReplaceOptions().upsert(false))
         .toFutureOption()
 
+    val amountOfPublishedFiles: Future[Long] =
+      collection.countDocuments(Filters.equal("published", true)).toFuture()
+    amountOfPublishedFiles.map(amount => log.info(s"AMOUNT OF PUBLISHED FILES: ${amount.toString}"))
     updatedMetadata.flatMap(_ => collection.find[FileMetadata](byId(att.id)).first().toFutureOption())
   }
 
