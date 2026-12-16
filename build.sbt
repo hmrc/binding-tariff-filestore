@@ -4,6 +4,7 @@ val appName = "binding-tariff-filestore"
 
 ThisBuild / scalaVersion := "3.5.2"
 ThisBuild / majorVersion := 0
+ThisBuild / dependencyOverrides ++= AppDependencies.overrides
 
 lazy val microservice = Project(appName, file("."))
   .enablePlugins(PlayScala, SbtDistributablesPlugin)
