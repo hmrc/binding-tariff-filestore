@@ -18,15 +18,15 @@ package uk.gov.hmrc.bindingtarifffilestore.service
 
 import org.mockito.ArgumentCaptor
 import org.mockito.ArgumentMatchers.any
-import org.mockito.Mockito._
+import org.mockito.Mockito.*
 import org.scalatest.BeforeAndAfterEach
 import org.scalatest.concurrent.Eventually
 import play.api.libs.Files.TemporaryFile
 import uk.gov.hmrc.bindingtarifffilestore.audit.AuditService
 import uk.gov.hmrc.bindingtarifffilestore.config.{AppConfig, FileStoreSizeConfiguration}
-import uk.gov.hmrc.bindingtarifffilestore.connector.{AmazonS3Connector, UpscanConnector}
-import uk.gov.hmrc.bindingtarifffilestore.model._
-import uk.gov.hmrc.bindingtarifffilestore.model.upscan._
+import uk.gov.hmrc.bindingtarifffilestore.connector.{AmazonS3Connector, ObjectStoreConnector, UpscanConnector}
+import uk.gov.hmrc.bindingtarifffilestore.model.*
+import uk.gov.hmrc.bindingtarifffilestore.model.upscan.*
 import uk.gov.hmrc.bindingtarifffilestore.repository.FileMetadataMongoRepository
 import uk.gov.hmrc.bindingtarifffilestore.util.UnitSpec
 import uk.gov.hmrc.http.HeaderCarrier
@@ -38,13 +38,14 @@ import scala.concurrent.Future.{failed, successful}
 
 class FileStoreServiceSpec extends UnitSpec with BeforeAndAfterEach with Eventually {
 
-  private val config: AppConfig                       = mock(classOf[AppConfig])
-  private val s3Connector: AmazonS3Connector          = mock(classOf[AmazonS3Connector])
-  private val repository: FileMetadataMongoRepository = mock(classOf[FileMetadataMongoRepository])
-  private val upscanConnector: UpscanConnector        = mock(classOf[UpscanConnector])
-  private val auditService: AuditService              = mock(classOf[AuditService])
+  private val config: AppConfig                          = mock(classOf[AppConfig])
+  private val s3Connector: AmazonS3Connector             = mock(classOf[AmazonS3Connector])
+  private val repository: FileMetadataMongoRepository    = mock(classOf[FileMetadataMongoRepository])
+  private val upscanConnector: UpscanConnector           = mock(classOf[UpscanConnector])
+  private val objectStoreConnector: ObjectStoreConnector = mock(classOf[ObjectStoreConnector])
+  private val auditService: AuditService                 = mock(classOf[AuditService])
 
-  private implicit val hc: HeaderCarrier = HeaderCarrier()
+  private implicit val hc: HeaderCarrier = HeaderCarrier() // create an im ex
 
   private val service: FileStoreService =
     new FileStoreService(config, s3Connector, repository, upscanConnector, auditService)

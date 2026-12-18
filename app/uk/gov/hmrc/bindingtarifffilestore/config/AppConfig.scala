@@ -34,6 +34,8 @@ class AppConfig @Inject() (
     Option(config.get[String]("s3.endpoint")).filter(_.nonEmpty)
   )
 
+  lazy val objectStoreEnabled: Boolean = config.get[Boolean]("toggle.object-store")
+
   lazy val upscanInitiateUrl: String                              = servicesConfig.baseUrl("upscan-initiate")
   lazy val fileStoreSizeConfiguration: FileStoreSizeConfiguration = FileStoreSizeConfiguration(
     maxFileSize = config.get[Int]("upscan.maxFileSize"),
