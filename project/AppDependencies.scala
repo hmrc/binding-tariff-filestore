@@ -8,13 +8,14 @@ object AppDependencies {
   private lazy val logbackVersion       = "1.6.8"
 
   val compile: Seq[ModuleID] = Seq(
-    "software.amazon.awssdk"        % "s3"                        % amazonAWSSDKVersion,
-    "software.amazon.awssdk"        % "apache-client"             % amazonAWSSDKVersion,
-    "software.amazon.awssdk"        % "auth"                      % amazonAWSSDKVersion,
-    "uk.gov.hmrc"                  %% "bootstrap-backend-play-30" % bootstrapPlayVersion,
-    "uk.gov.hmrc.mongo"            %% "hmrc-mongo-play-30"        % hmrcMongoVersion,
-    "com.fasterxml.jackson.module" %% "jackson-module-scala"      % "2.22.3.1",
-    "org.apache.httpcomponents"     % "httpmime"                  % "4.5.14"
+    "software.amazon.awssdk"        % "s3"                          % amazonAWSSDKVersion,
+    "software.amazon.awssdk"        % "apache-client"               % amazonAWSSDKVersion,
+    "software.amazon.awssdk"        % "auth"                        % amazonAWSSDKVersion,
+    "uk.gov.hmrc"                  %% "bootstrap-backend-play-30"   % bootstrapPlayVersion,
+    "uk.gov.hmrc.mongo"            %% "hmrc-mongo-play-30"          % hmrcMongoVersion,
+    "com.fasterxml.jackson.module" %% "jackson-module-scala"        % "2.22.3.1",
+    "org.apache.httpcomponents"     % "httpmime"                    % "4.5.14",
+    "uk.gov.hmrc.objectstore"      %% "object-store-client-play-30" % "2.5.0"
   )
 
   val test: Seq[ModuleID] = Seq(
