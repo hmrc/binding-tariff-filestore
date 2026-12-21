@@ -19,7 +19,7 @@ package uk.gov.hmrc.bindingtarifffilestore.service
 import play.api.Logging
 import uk.gov.hmrc.bindingtarifffilestore.audit.AuditService
 import uk.gov.hmrc.bindingtarifffilestore.config.AppConfig
-import uk.gov.hmrc.bindingtarifffilestore.connector.{AmazonS3Connector, UpscanConnector}
+import uk.gov.hmrc.bindingtarifffilestore.connector.{AmazonS3Connector, ObjectStoreConnector, UpscanConnector}
 import uk.gov.hmrc.bindingtarifffilestore.controllers.routes
 import uk.gov.hmrc.bindingtarifffilestore.model.ScanStatus.READY
 import uk.gov.hmrc.bindingtarifffilestore.model.*
@@ -38,6 +38,7 @@ import scala.concurrent.{ExecutionContext, Future}
 class FileStoreService @Inject() (
   appConfig: AppConfig,
   fileStoreConnector: AmazonS3Connector,
+  objectStoreConnector: ObjectStoreConnector,
   repository: FileMetadataMongoRepository,
   upscanConnector: UpscanConnector,
   auditService: AuditService
@@ -178,7 +179,7 @@ class FileStoreService @Inject() (
       // File is Safe, unpublished and the download URL is still live
       case (Some(READY), false) if att.isLive =>
         logger.info(s"File: ${att.id}, Publishing file to Permanent Storage")
-        val metadata: FileMetadata = fileStoreConnector.upload(att)
+        val metadata: FileMetadata = fileStoreConnector.upload(att) // todo add check for object store
         auditService.auditFilePublished(att.id, att.fileName.get)
         logger.info(s"File: ${att.id}, Published file to Permanent Storage")
         repository
@@ -207,11 +208,17 @@ class FileStoreService @Inject() (
   }
 
   def deleteAll(): Future[Unit] =
-    repository.deleteAll() map (_ => fileStoreConnector.deleteAll())
+    repository.deleteAll() map (_ => fileStoreConnector.deleteAll()) // todo add check for object store
 
   def delete(id: String): Future[Unit] = {
     logger.info(s"Deleting file: $id")
-    repository.delete(id) map (_ => fileStoreConnector.delete(id))
+    repository.delete(id) map (_ =>
+      if (appConfig.objectStoreEnabled) {
+        fileStoreConnector.delete(id)
+      } else {
+        fileStoreConnector.delete(id)
+      }
+    )
   }
 
   private def upscanInitiate(fileMetadata: FileMetadata)(implicit hc: HeaderCarrier): Future[UpscanInitiateResponse] = {
@@ -237,7 +244,7 @@ class FileStoreService @Inject() (
   private def signingPermanentURLs: Paged[FileMetadata] => Paged[FileMetadata] = _.map(signingIfPublished)
 
   private def signingIfPublished: FileMetadata => FileMetadata = {
-    case file if file.published => fileStoreConnector.sign(file)
+    case file if file.published => fileStoreConnector.sign(file) // todo add check for object store
     case other                  => other
   }
 }

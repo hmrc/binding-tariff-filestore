@@ -115,6 +115,10 @@ class AppConfigSpec extends UnitSpec with WithFakeApplication with BeforeAndAfte
         "upscan.maxFileSize" -> 123456
       ).maxFileSize shouldBe 123456
     }
+
+    "return toggle for Object Store changes" in {
+      configWith("toggle.object-store" -> "false").objectStoreEnabled shouldBe false
+    }
   }
 
 }
