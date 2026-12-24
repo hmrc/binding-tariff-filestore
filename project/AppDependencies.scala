@@ -4,7 +4,7 @@ object AppDependencies {
 
   private lazy val bootstrapPlayVersion = "10.10.0"
   private lazy val hmrcMongoVersion     = "2.15.0"
-  private lazy val amazonAWSSDKVersion  = "2.55.12"
+  private lazy val amazonAWSSDKVersion  = "2.61.7"
   private lazy val logbackVersion       = "1.6.8"
 
   val compile: Seq[ModuleID] = Seq(
@@ -13,7 +13,7 @@ object AppDependencies {
     "software.amazon.awssdk"        % "auth"                      % amazonAWSSDKVersion,
     "uk.gov.hmrc"                  %% "bootstrap-backend-play-30" % bootstrapPlayVersion,
     "uk.gov.hmrc.mongo"            %% "hmrc-mongo-play-30"        % hmrcMongoVersion,
-    "com.fasterxml.jackson.module" %% "jackson-module-scala"      % "2.22.3.1",
+    "com.fasterxml.jackson.module" %% "jackson-module-scala"      % "2.23.1",
     "org.apache.httpcomponents"     % "httpmime"                  % "4.5.14"
   )
 
