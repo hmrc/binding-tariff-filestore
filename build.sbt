@@ -17,6 +17,7 @@ lazy val microservice = Project(appName, file("."))
   .settings(
     PlayKeys.playDefaultPort := 9583,
     libraryDependencies ++= AppDependencies(),
+    dependencyOverrides += "commons-codec" % "commons-codec" % "1.23.0",
     scalacOptions ++= Seq(
       "-feature",
       "-Wconf:src=routes/.*:s"
